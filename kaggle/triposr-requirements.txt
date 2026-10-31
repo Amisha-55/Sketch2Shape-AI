@@ -1,0 +1,14 @@
+# Kaggle-only candidate pins; do NOT install this into the Windows environment.
+# PyTorch 2.11.0+cu128 is inherited unchanged from Kaggle.
+numpy==2.3.4
+scipy==1.16.3
+Pillow==12.2.0
+opencv-python-headless==4.13.0.92
+scikit-image==0.26.0
+trimesh==5.2.0
+imageio==2.37.3
+einops==0.8.2
+omegaconf==2.3.0
+transformers==4.57.6
+tokenizers==0.22.2
+huggingface-hub==0.36.2

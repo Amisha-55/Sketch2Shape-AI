@@ -51,3 +51,12 @@ See [the access report](free-inference-access.md) and [Kaggle hardware notebook]
 After adding the six Kaggle planning tests, the actual workspace suite ran **41 tests in 0.486 seconds, all passed**. Python and notebook-cell syntax checks passed. These are local verification times, not generation latency. The existing Starlette/HTTPX deprecation warning remains.
 
 Earlier 27-test results above describe the original milestone. The existing failed anonymous TRELLIS.2 attempt still supplies no mesh. No genuine generated GLB, visual fidelity measurement, or full demonstration is claimed.
+
+
+## Kaggle Python 3.13 compatibility preparation ? 2026-10-31
+
+The user reports Python 3.13.15, torch 2.11.0+cu128, CUDA 12.8 and free T4 x2 hardware. The prepared [TripoSR notebook](../notebooks/kaggle_triposr_reconstruction.ipynb) preserves that GPU stack and uses reviewed CPU isosurface extraction rather than compiling torchmcubes. See [compatibility review](triposr-kaggle-compatibility.md).
+
+The isolated local suite passed 51 tests, including axis/orientation tests and default-off notebook execution gates. All code cells compiled. All three contextual upstream patches were applied to pinned source in a scratch directory and their resulting byte hashes matched expectations.
+
+No Windows dependencies were installed or changed. No Kaggle package installation, checkpoint download, pretrained-model execution, genuine GLB export or GPU timing has been verified. Setup and checkpoint download have separate default-off approval gates. Numerical test fields are not reconstruction assets.

@@ -54,3 +54,7 @@ Do not mark reconstruction, GLB export, fidelity, real generation timing or full
 The free Space adapter now exists in hf_provider.py/free_run.py and is verified by offline adapter tests. Anonymous TRELLIS.2 inference failed at the GPU-quota gate; the recorded attempt produced no mesh. Authenticated account verification succeeded, but quota inspection returned HTTP 403, so no authenticated inference was submitted.
 
 The [current free-access report](free-inference-access.md) supersedes earlier candidate recommendations for this INR 0 project. Kaggle hardware-preflight code/notebook and six planning tests are added; 41 local tests pass. A real Kaggle allocation, model installation, newly supplied sketch reconstruction, output validation and visual review remain blocked or unverified. No reconstruction/export/submission requirement is promoted to complete.
+
+## TripoSR preparation checkpoint
+
+The user has allocated free Kaggle T4 x2 hardware. Python 3.13 compatibility has been reviewed and an approval-gated setup/inference notebook prepared; numerical helper tests pass. Pretrained inference, actual GLB delivery, visual fidelity, runtime measurements and the full demo remain unverified. See triposr-kaggle-compatibility.md. No submission requirement is marked complete solely from this preparation.

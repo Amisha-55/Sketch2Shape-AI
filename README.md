@@ -1,5 +1,8 @@
 # Sketch2Shape AI
 
+
+Current Phase 3 preparation: [Kaggle TripoSR notebook](notebooks/kaggle_triposr_reconstruction.ipynb) and [Python 3.13 compatibility review](docs/triposr-kaggle-compatibility.md). Both remote installation and the 1.56 GiB checkpoint download require separate approval. No real model output is verified yet. The sections below record the original local-utility milestone; current evidence is in docs/verification.md.
+
 A TechZephyr 4.0 project to turn a sketch into a textured 3D asset.
 
 **Current milestone: local utilities and provider-independent orchestration, not a working image-to-3D application.** No pretrained reconstruction model has been run, no provider adapter is installed, and no generated 3D asset or end-to-end generation time exists yet. Remote generation is disabled by default.
