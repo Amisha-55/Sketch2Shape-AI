@@ -1,0 +1,47 @@
+{
+  "started_utc": "2026-10-31T09:15:00.777236+00:00",
+  "provider": "huggingface",
+  "backend": "trellis2",
+  "space": "microsoft/TRELLIS.2",
+  "reviewed_space_revision": "ebf60b20fc5a4607f90a1c11c0aab0ceeda5429d",
+  "model": "microsoft/TRELLIS.2-4B",
+  "seed": 0,
+  "authentication": "anonymous; saved and environment tokens explicitly disabled",
+  "budget_inr": 0,
+  "billing_enabled_by_application": false,
+  "input_sha256": "b0fcab20fd9d1d3477d5cc6dbd3cfdddcb4c71845f773b1fbcf63c5d4a0f1706",
+  "prepared_sha256": "a78adc574798c2fb008bd15ba1cb968dd75e01d046df5430a78b76b6e8a571e1",
+  "input_encoding": "PNG",
+  "refinement": "none; direct OpenCV-prepared sketch, no learned refinement",
+  "status": "failed",
+  "stages": [
+    {
+      "stage": "connecting",
+      "queue_rank": null,
+      "error": null,
+      "elapsed_seconds": 0.081
+    },
+    {
+      "stage": "start_session",
+      "queue_rank": null,
+      "error": null,
+      "elapsed_seconds": 4.103
+    },
+    {
+      "stage": "image_to_3d",
+      "queue_rank": null,
+      "error": null,
+      "elapsed_seconds": 7.122
+    },
+    {
+      "stage": "failed",
+      "queue_rank": null,
+      "error": "Free GPU quota is unavailable or insufficient. Wait for its reset; no paid fallback or automatic retry was used.",
+      "elapsed_seconds": 10.152
+    }
+  ],
+  "job_id": "5afc08c20e9c46a59e30725da3e8e9f5",
+  "error": "Free GPU quota is unavailable or insufficient. Wait for its reset; no paid fallback or automatic retry was used.",
+  "elapsed_seconds": 12.172,
+  "finished_utc": "2026-10-31T09:15:12.877425+00:00"
+}

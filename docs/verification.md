@@ -41,3 +41,13 @@ Read-only HTTP GET probes returned:
 TRELLIS.2 exposes generation and extraction separately, with server session state linking them. Hunyuan exposes separate shape/full-generation paths; its export endpoint defaults `export_texture` to false. These are integration requirements, not evidence that a generation succeeds.
 
 Rerun `python -B tools/probe_hosts.py` to inspect current public metadata without credentials or inference requests. Metadata changes over time and does not establish sufficient GPU quota, successful generation, queue delay, or service availability at judging time.
+
+## Free-access and Kaggle preflight checkpoint ? 2026-10-31
+
+Replacement-token authentication returned HTTP 200; account metadata reported a personal non-Pro user with no organization memberships. Quota lookup returned HTTP 403. This establishes successful authentication but does not establish remaining quota. The user chose Kaggle assessment without changing token permissions. No authenticated inference was submitted.
+
+See [the access report](free-inference-access.md) and [Kaggle hardware notebook](../notebooks/kaggle_hardware_check.ipynb). The notebook performs no installation, model download, network requests or inference. Its GPU eligibility checks were verified with offline fixtures; actual Kaggle allocation remains unverified.
+
+After adding the six Kaggle planning tests, the actual workspace suite ran **41 tests in 0.486 seconds, all passed**. Python and notebook-cell syntax checks passed. These are local verification times, not generation latency. The existing Starlette/HTTPX deprecation warning remains.
+
+Earlier 27-test results above describe the original milestone. The existing failed anonymous TRELLIS.2 attempt still supplies no mesh. No genuine generated GLB, visual fidelity measurement, or full demonstration is claimed.
