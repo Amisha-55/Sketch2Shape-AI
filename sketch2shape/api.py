@@ -1,15 +1,25 @@
-"""Local utility API only. No reconstruction endpoint until a real adapter is verified."""
+"""Local studio with manual handoff and opt-in HTTP GPU generation."""
 import asyncio
 import base64
 from dataclasses import asdict
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from contextlib import asynccontextmanager
+from .generation import manager as generation_manager
+
+
+@asynccontextmanager
+async def lifespan(app):
+    try:
+        yield
+    finally:
+        await generation_manager.shutdown()
 
 from .config import Settings
 from .errors import InputError
 from .preprocessing import MAX_UPLOAD_BYTES, prepare_sketch, validate_prompt
 
-app = FastAPI(title="Sketch2Shape AI", version="0.1.0")
+app = FastAPI(title="Sketch2Shape AI", version="0.1.0", lifespan=lifespan)
 
 
 @app.get("/health")
@@ -18,7 +28,7 @@ def health() -> dict:
     return {
         "status": "ok", "preprocessing": "available",
         "reconstruction": "unavailable", "provider": settings.provider,
-        "reason": "No remote reconstruction adapter has been implemented or verified.",
+        "reason": "Local inference is unavailable; optional HTTP GPU integration requires a separately deployed, verified service.",
     }
 
 
@@ -41,3 +51,21 @@ async def preprocess(image: UploadFile = File(...), prompt: str = Form("")) -> d
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     finally:
         await image.close()
+
+
+# Independent manual-GPU application routes; existing utility routes remain stable.
+from .app_routes import router as application_router
+app.include_router(application_router, prefix="/api")
+from .generation_routes import router as generation_router
+app.include_router(generation_router, prefix="/api")
+
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse
+_frontend = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+if _frontend.is_dir():
+    app.mount("/ui", StaticFiles(directory=_frontend, html=True), name="studio")
+
+@app.get("/", include_in_schema=False)
+def studio_redirect():
+    return RedirectResponse("/ui/")

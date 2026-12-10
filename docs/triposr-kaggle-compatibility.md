@@ -55,3 +55,7 @@ run.json records input hashes, revisions, seed, environment, peak CUDA memory, a
 Local numerical tests verify off-center anisotropic density extraction, xyz orientation, outward face winding, finite geometry and failure on absent surfaces. These tests use CPU PyTorch already installed on Windows and do not execute reconstruction or install packages. Contextual patch application and Python/notebook syntax checks are performed before delivery.
 
 The full Kaggle dependency installation, transformer/checkpoint compatibility, first model output, direct-line-art fidelity and GPU timing remain unverified until the notebook is run. A package wheel existing is not a runtime success. The notebook refuses to run setup or inference on Windows.
+
+## Venv bootstrap follow-up
+
+Gate 1 failed at ensurepip before dependency installation. The underlying stderr was not shown, so its root cause is unverified. The revised notebook captures it in venv-diagnostics.json and provides default-off, project-only host-pip recovery after review. See [retry instructions](kaggle-venv-recovery.md). The checkpoint and inference gates remain closed.

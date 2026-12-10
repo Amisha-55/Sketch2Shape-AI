@@ -46,14 +46,17 @@ def smoke():
     print("No pretrained reconstruction was run; synthetic density is smoke-test data only.")
 
 
-def generate(input_path, resolution, seed):
+def generate(input_path, resolution, seed, input_mode="sketch", *, foreground_mask=None):
+    if foreground_mask is not None and input_mode != "photo":
+        raise ValueError("--foreground-mask requires --input-mode photo.")
     import numpy as np
     import torch
     import trimesh
     from PIL import Image
     from omegaconf import OmegaConf
     from tsr.system import TSR
-    from sketch2shape.preprocessing import MAX_UPLOAD_BYTES, decode_image, prepare_sketch
+    from sketch2shape.preprocessing import MAX_UPLOAD_BYTES
+    from sketch2shape.triposr_inputs import save_prepared_input
     from sketch2shape.mesh_validation import validate_mesh_bytes
     from triposr_session import SOURCE_REV, MODEL_REV, DINO_REV
     if type(seed) is not int or not 0 <= seed <= 2**31 - 1:
@@ -85,7 +88,8 @@ def generate(input_path, resolution, seed):
         "cuda_runtime": torch.version.cuda, "gpu": torch.cuda.get_device_name(0),
         "isosurface_backend": "CPU scikit-image, predicted TripoSR density",
         "appearance": "model-predicted vertex colors; no UV texture baking",
-        "refinement": "none; direct CV-prepared sketch; fidelity unverified",
+        "input_mode": input_mode,
+        "refinement": "none; direct CV-prepared sketch; fidelity unverified" if input_mode == "sketch" else "none; photograph with non-learned foreground preparation; fidelity unverified",
         "budget_inr": 0, "paid_apis_used": False, "timings_seconds": {},
     }
     started = time.perf_counter()
@@ -94,13 +98,18 @@ def generate(input_path, resolution, seed):
     save()
     try:
         data = input_path.read_bytes()
-        prepared = prepare_sketch(data)
-        (output / "source-input.bin").write_bytes(data)
-        decode_image(data).save(output / "original.png", format="PNG")
-        (output / "prepared.png").write_bytes(prepared.png)
-        (output / "edges.png").write_bytes(prepared.edges_png)
+        mask_data = None
+        if foreground_mask is not None:
+            mask_path = foreground_mask.resolve()
+            if not (mask_path.is_relative_to("/kaggle/input") or mask_path.is_relative_to("/kaggle/working/inputs")):
+                raise ValueError("Select a foreground mask under /kaggle/input or /kaggle/working/inputs.")
+            if mask_path.stat().st_size > MAX_UPLOAD_BYTES:
+                raise ValueError("Foreground mask exceeds 10 MiB.")
+            mask_data = mask_path.read_bytes()
+        prepared = save_prepared_input(data, input_mode, output, foreground_mask_data=mask_data)
         manifest["input_sha256"] = prepared.input_sha256
         manifest["prepared_sha256"] = prepared.prepared_sha256
+        manifest["preprocessing"] = prepared.details
         manifest["timings_seconds"]["preprocessing"] = time.perf_counter() - started
         config = OmegaConf.load(ROOT / "model/config.yaml")
         OmegaConf.resolve(config)
@@ -165,6 +174,8 @@ if __name__ == "__main__":
     parser.add_argument("--input", type=Path)
     parser.add_argument("--resolution", type=int, default=192)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--input-mode", choices=("sketch", "photo"), default="sketch")
+    parser.add_argument("--foreground-mask", type=Path, help="Photo-only binary PNG: white keeps chair, black removes background.")
     args = parser.parse_args()
     ensure_kaggle()
     os.environ["HF_HUB_OFFLINE"] = "1"
@@ -174,4 +185,4 @@ if __name__ == "__main__":
     elif args.input is None:
         parser.error("Specify --input with a fresh sketch path.")
     else:
-        generate(args.input, args.resolution, args.seed)
+        generate(args.input, args.resolution, args.seed, args.input_mode, foreground_mask=args.foreground_mask)

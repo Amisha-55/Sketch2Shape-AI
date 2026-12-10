@@ -74,7 +74,7 @@ def save_report(name, value):
     (ROOT / name).write_text(json.dumps(value, indent=2), encoding="utf-8")
 
 
-def setup(approved):
+def setup(approved, *, host_pip_bootstrap=False):
     ensure_kaggle()
     if not approved:
         raise RuntimeError("Installation is not approved. Review package/source sizes and explicitly approve first.")
@@ -86,9 +86,34 @@ def setup(approved):
     if shutil.disk_usage(ROOT.parent).free < 8 * 1024**3:
         raise RuntimeError("Need at least 8 GiB free working disk.")
     env = child_env()
-    python = ROOT / ".venv/bin/python"
-    if not python.exists():
-        venv.EnvBuilder(with_pip=True, system_site_packages=True).create(ROOT / ".venv")
+    from venv_bootstrap import prepare_environment, redact
+    save_report("setup-status.json", {"status": "venv_setup_started", "checkpoint_downloaded": False})
+    try:
+        python = prepare_environment(ROOT, env, allow_host_pip=host_pip_bootstrap)
+    except Exception:
+        save_report("setup-status.json", {
+            "status": "venv_setup_failed", "diagnostics": "venv-diagnostics.json",
+            "checkpoint_downloaded": False,
+        })
+        raise
+    inherited = subprocess.run([str(python), '-I', '-c', "import json,torch; print(json.dumps({'version':str(torch.__version__),'cuda':torch.version.cuda,'module_file':torch.__file__,'available':torch.cuda.is_available()}))"], env=env, capture_output=True, text=True, check=False, timeout=60)
+    if inherited.returncode:
+        save_report("setup-status.json", {
+            "status": "inherited_torch_check_failed", "checkpoint_downloaded": False,
+            "stdout": redact(inherited.stdout), "stderr": redact(inherited.stderr),
+        })
+        print("Inherited PyTorch check stdout:\n" + redact(inherited.stdout))
+        print("Inherited PyTorch check stderr:\n" + redact(inherited.stderr))
+        raise RuntimeError("Inherited PyTorch verification failed; inspect setup-status.json.")
+    inherited_data = json.loads(inherited.stdout)
+    if (
+        inherited_data["version"] != str(torch.__version__)
+        or inherited_data["cuda"] != torch.version.cuda
+        or not inherited_data["available"]
+        or Path(inherited_data["module_file"]).resolve() != Path(torch.__file__).resolve()
+    ):
+        save_report("setup-status.json", {"status": "inherited_torch_check_failed", "checkpoint_downloaded": False})
+        raise RuntimeError("Target venv does not inherit the unchanged Kaggle PyTorch/CUDA stack.")
     constraints = ROOT / "constraints.txt"
     constraints.write_text("torch==2.11.0+cu128\n", encoding="utf-8")
     base = [str(python), "-m", "pip", "install", "--no-cache-dir", "--index-url", "https://pypi.org/simple"]
@@ -168,8 +193,9 @@ if __name__ == "__main__":
     parser.add_argument("stage", choices=["setup", "download"])
     parser.add_argument("--approve-install", action="store_true")
     parser.add_argument("--approve-download", action="store_true")
+    parser.add_argument("--bootstrap-with-host-pip", action="store_true", help="Enable project-only pip recovery after reviewing ensurepip diagnostics.")
     args = parser.parse_args()
     if args.stage == "setup":
-        setup(args.approve_install)
+        setup(args.approve_install, host_pip_bootstrap=args.bootstrap_with_host_pip)
     else:
         download(args.approve_download)

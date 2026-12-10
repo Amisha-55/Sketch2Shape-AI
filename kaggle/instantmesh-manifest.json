@@ -1,0 +1,438 @@
+{
+  "source_revision": "08822c52fdc399b93ea00e4fa9e596344ed52ccc",
+  "nvdiffrast_revision": "c5caf7bdb8a2448acc491a9faa47753972edd380",
+  "sources": [
+    {
+      "path": "app.py",
+      "bytes": 14140,
+      "sha256": "e89143ced6d27be2e117ac80cae0cfee81fbdb1a19c9fc532afc24663fb5c038"
+    },
+    {
+      "path": "configs/instant-mesh-base.yaml",
+      "bytes": 543,
+      "sha256": "34284f89d7793fbe77d4a8894f4faafdcb8c2351be445c37a3f47310b4ed9ba8"
+    },
+    {
+      "path": "configs/instant-mesh-large-train.yaml",
+      "bytes": 1692,
+      "sha256": "f5ea1932fa877d7ebe39a6da31c222216b2071c160212300288108af60856e58"
+    },
+    {
+      "path": "configs/instant-mesh-large.yaml",
+      "bytes": 545,
+      "sha256": "df101d935562251bbc3d5f519dd0ca34a09c7b7a30b14c53b19c3e5b44682c34"
+    },
+    {
+      "path": "configs/instant-nerf-base.yaml",
+      "bytes": 519,
+      "sha256": "10e9ec56812ae927a0354a3ed475454f168448126e23d46eef5bb0977cdc68cb"
+    },
+    {
+      "path": "configs/instant-nerf-large-train.yaml",
+      "bytes": 1596,
+      "sha256": "b538b1df2838e1ab56fbad7d0ddd4dddf822ec2d3dc86f4a1afc0ecf8a59f2be"
+    },
+    {
+      "path": "configs/instant-nerf-large.yaml",
+      "bytes": 521,
+      "sha256": "afee9fe088e5fc2146fc65033d05eb5d4f5cf1e4bc251af47fb98ba41d1cd010"
+    },
+    {
+      "path": "configs/zero123plus-finetune.yaml",
+      "bytes": 1192,
+      "sha256": "44c7c7ed9d92947ba88e549dd240e35a6e171230188c6c49ca33b91cc235030c"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6702,
+      "sha256": "8d1a43457079e847ff9f1df0880eda4cace5ccb8bc540497684c251814004380"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 267,
+      "sha256": "41a9f72a4d5a48de8b05cb51a3c98d242a39ad30cd73eb3497f9d6ae023a0554"
+    },
+    {
+      "path": "run.py",
+      "bytes": 9932,
+      "sha256": "11411e0d9163605531bb428a6edd2700ce22c6ef10568233fb0cf1abd6f50195"
+    },
+    {
+      "path": "src/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/data/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/data/objaverse.py",
+      "bytes": 12547,
+      "sha256": "105a82d663c8459863600775cad0d454a56faf3da99399ed1020877702c58e08"
+    },
+    {
+      "path": "src/data/objaverse_zero123plus.py",
+      "bytes": 3892,
+      "sha256": "de899d3eae9cd764c0d6a3172de1a909a91fc1c58f14e5f1904e5173ba5bdadf"
+    },
+    {
+      "path": "src/model.py",
+      "bytes": 12016,
+      "sha256": "21fd0685b5a639e39da7f6567d633d00415b2d0a5cd478fba5021edac480a3d9"
+    },
+    {
+      "path": "src/model_mesh.py",
+      "bytes": 13961,
+      "sha256": "fbcb395c8622ae868c7ac482b233aac8cd08ad6647f989505a02a40084d5aba3"
+    },
+    {
+      "path": "src/models/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/models/decoder/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/models/decoder/transformer.py",
+      "bytes": 4317,
+      "sha256": "4211af373c9c48a65e6000b20ddea482440dd049a7dbabbc07f44a16c348f378"
+    },
+    {
+      "path": "src/models/encoder/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/models/encoder/dino.py",
+      "bytes": 23584,
+      "sha256": "a259c8d1c4486551ab3ef91d51ba924960ef0a766da16231ba0fed0a553e9cbb"
+    },
+    {
+      "path": "src/models/encoder/dino_wrapper.py",
+      "bytes": 3197,
+      "sha256": "df6064a9fc323ffc82192a034c64672c2dcbd56c3628767bc72205242a359b3d"
+    },
+    {
+      "path": "src/models/geometry/__init__.py",
+      "bytes": 465,
+      "sha256": "39ea60d0531ca1e98e12f5039991b60548a195ababb4da7c36a03f3e28d65792"
+    },
+    {
+      "path": "src/models/geometry/camera/__init__.py",
+      "bytes": 603,
+      "sha256": "d849dae2037dc3d706f34dcc7f1ddb1696666e77d955897050bdfdadac4db6a9"
+    },
+    {
+      "path": "src/models/geometry/camera/perspective_camera.py",
+      "bytes": 1347,
+      "sha256": "5c518041673c0262c1b15e6d7f178222089096ff967ccc63bb0d52be95eb4343"
+    },
+    {
+      "path": "src/models/geometry/render/__init__.py",
+      "bytes": 105,
+      "sha256": "cf685754f3a343c3f45ede481904d3a6dc08fd0a192b2755a30cb9e0951bba72"
+    },
+    {
+      "path": "src/models/geometry/render/neural_render.py",
+      "bytes": 4830,
+      "sha256": "f45b64d2b78309f5a0ef1ff5130231e6abdc4e09fb4d4b20e032439fa29403f1"
+    },
+    {
+      "path": "src/models/geometry/rep_3d/__init__.py",
+      "bytes": 592,
+      "sha256": "2d9744fae2cef5d505429eaac39c51c128a0b60385a009a19a6ce6da1e95678d"
+    },
+    {
+      "path": "src/models/geometry/rep_3d/dmtet.py",
+      "bytes": 21902,
+      "sha256": "6922e6d02259c1d20462aba4fb7b1a79c742cb8037f11babe22bcb84170c511c"
+    },
+    {
+      "path": "src/models/geometry/rep_3d/dmtet_utils.py",
+      "bytes": 888,
+      "sha256": "81a81d4b17a301b2ac13afd82dbdf09ca95788c38ee8b9a9ebd7b9488db7fb6b"
+    },
+    {
+      "path": "src/models/geometry/rep_3d/extract_texture_map.py",
+      "bytes": 1774,
+      "sha256": "db30194f3f517b17c54937f33b043e7b99bd0d969f4ffdb2f945885a4551e122"
+    },
+    {
+      "path": "src/models/geometry/rep_3d/flexicubes.py",
+      "bytes": 34213,
+      "sha256": "df07db1b8e621f8e4c5697d94529ddb0270a80cee62ebc1680c981675f6c0ca8"
+    },
+    {
+      "path": "src/models/geometry/rep_3d/flexicubes_geometry.py",
+      "bytes": 5234,
+      "sha256": "57769652b3bbdb27b8eb236aff0766c177b137b9b63a73cd38ad833ecb9755a3"
+    },
+    {
+      "path": "src/models/geometry/rep_3d/tables.py",
+      "bytes": 40809,
+      "sha256": "7e263efb47d42531c59278f834de91bab1dc9c39ebafcf117913596b38f73cce"
+    },
+    {
+      "path": "src/models/lrm.py",
+      "bytes": 8014,
+      "sha256": "3199a20da3343cf9d821882759845e91e772bb52f6a1c07d861f0514fa111e23"
+    },
+    {
+      "path": "src/models/lrm_mesh.py",
+      "bytes": 16201,
+      "sha256": "add3bec9fe4886e695ddf4d7a2e815f12d8f651681ada65be8a06a067c3cf355"
+    },
+    {
+      "path": "src/models/renderer/__init__.py",
+      "bytes": 553,
+      "sha256": "e957686f40ac622a5e871030d3324de586ac85095d690d4e4cf6877a4b335c5e"
+    },
+    {
+      "path": "src/models/renderer/synthesizer.py",
+      "bytes": 7578,
+      "sha256": "71de44ad1ae0e660995b7cd468bfee29a7a34aa5b5d4f04066f2757a81a7a592"
+    },
+    {
+      "path": "src/models/renderer/synthesizer_mesh.py",
+      "bytes": 5257,
+      "sha256": "b30e2362cb2ec427b2408890cb452aa40af984c9c5fa37cd5a026166157c6d55"
+    },
+    {
+      "path": "src/models/renderer/utils/__init__.py",
+      "bytes": 553,
+      "sha256": "e957686f40ac622a5e871030d3324de586ac85095d690d4e4cf6877a4b335c5e"
+    },
+    {
+      "path": "src/models/renderer/utils/math_utils.py",
+      "bytes": 4708,
+      "sha256": "869cc74c783cf5a9a6ab37037a51b451e54a544f615a21b587df94e32b7854c4"
+    },
+    {
+      "path": "src/models/renderer/utils/ray_marcher.py",
+      "bytes": 3240,
+      "sha256": "a6493b70417aa6fcf8ba6f11dcffa563ea647581d7390e5168f3afcdf0506e2f"
+    },
+    {
+      "path": "src/models/renderer/utils/ray_sampler.py",
+      "bytes": 5523,
+      "sha256": "fcce3262e5f84bb77fdf28c9d0718e182822160353b603037ad8382f4abc49a4"
+    },
+    {
+      "path": "src/models/renderer/utils/renderer.py",
+      "bytes": 15827,
+      "sha256": "329732ea7fe143781da02bdc8fbd080afe8d8e4a7d3a3a4d01bfc288a318caa6"
+    },
+    {
+      "path": "src/utils/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/utils/camera_util.py",
+      "bytes": 4091,
+      "sha256": "e90d6ddc943eb27a916ce4eebc8d6101d2c5206540a3902ede42d89fd4f76b4b"
+    },
+    {
+      "path": "src/utils/infer_util.py",
+      "bytes": 2878,
+      "sha256": "c1b2774a5bdacbffaaee63845c4aba90e6b9166705baa66521ec2445e963230b"
+    },
+    {
+      "path": "src/utils/mesh_util.py",
+      "bytes": 6137,
+      "sha256": "b252e766a879c9e4a6aba80ce82f1283d55f507ea310b6e838e5fcdcdb80541f"
+    },
+    {
+      "path": "src/utils/train_util.py",
+      "bytes": 857,
+      "sha256": "763fcacd6bb587e0f58027b871479ef071df378e96d37be0e82dddc7f4c23405"
+    },
+    {
+      "path": "zero123plus/model.py",
+      "bytes": 11156,
+      "sha256": "7bca27ea2352e21d0ac822dbdda7f12ac3260c899d45880c6b062017e722fa75"
+    },
+    {
+      "path": "zero123plus/pipeline.py",
+      "bytes": 15750,
+      "sha256": "186272f54c39172c5fb4b9b8817821d523248edb4699b274fa7ba4fbb4cc34db"
+    }
+  ],
+  "models": [
+    {
+      "repo": "TencentARC/InstantMesh",
+      "revision": "b785b4ecfb6636ef34a08c748f96f6a5686244d0",
+      "path": "diffusion_pytorch_model.bin",
+      "bytes": 1732056502,
+      "sha256": "9d78d78421d1feb6871d13e13e86ed8099628648d7d9c51ffca9015b7d5fa3c4",
+      "group": "instantmesh"
+    },
+    {
+      "repo": "TencentARC/InstantMesh",
+      "revision": "b785b4ecfb6636ef34a08c748f96f6a5686244d0",
+      "path": "instant_mesh_large.ckpt",
+      "bytes": 1514818077,
+      "sha256": "329f7aae9b583fd7c1b27d0221463db7b808a03c48a1f7aa26649af6a03b91a1",
+      "group": "instantmesh"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "feature_extractor_clip/preprocessor_config.json",
+      "bytes": 466,
+      "sha256": "205d45875859846dc1ca211b9a19f5db72f47e953b396954ee34d48d8e95c3c6",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "feature_extractor_vae/preprocessor_config.json",
+      "bytes": 369,
+      "sha256": "4fe6c317c287d93865e9322c3a6f5dfe9c5353e489ded6597d47c58e967f9664",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "model_index.json",
+      "bytes": 2630,
+      "sha256": "68379107f5a6ed36ec5d8163c839cfad8c4f1eb72d9a2fe34085b4bf8d657275",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "scheduler/scheduler_config.json",
+      "bytes": 391,
+      "sha256": "e1e65eb35f07f2a83c34bfab2c72e28e8fc9eba8defdc7dd3142fa9dcbe437f3",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "text_encoder/config.json",
+      "bytes": 708,
+      "sha256": "59cfe16e7807e61afce3f0123222141d163432f16c17f53c50a8d4362dffe89c",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "text_encoder/model.safetensors",
+      "bytes": 680820392,
+      "sha256": "bc1827c465450322616f06dea41596eac7d493f4e95904dcb51f0fc745c4e13f",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "tokenizer/merges.txt",
+      "bytes": 524619,
+      "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "tokenizer/special_tokens_map.json",
+      "bytes": 460,
+      "sha256": "f118ab3a983206e4f32583448de6bd6aae4ee21869135cef1f5848a753cdaab6",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "tokenizer/tokenizer_config.json",
+      "bytes": 855,
+      "sha256": "516314ccab66918d7cb647480ac27abd3520d14e1e5825aac99f50c851c16071",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "tokenizer/vocab.json",
+      "bytes": 1059962,
+      "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "unet/config.json",
+      "bytes": 1964,
+      "sha256": "3da423cd254e7b4f5911b9c72f3d4ee11807084bdb8914475ef72780a2ff95bc",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "vae/config.json",
+      "bytes": 745,
+      "sha256": "d204d8c26f7b0b98a71f57d2b4e92f217016c34f30479915843f1a949ebb8253",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "vae/diffusion_pytorch_model.safetensors",
+      "bytes": 167335342,
+      "sha256": "3e4c08995484ee61270175e9e7a072b66a6e4eeb5f0c266667fe1f45b90daf9a",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "vision_encoder/config.json",
+      "bytes": 672,
+      "sha256": "c3696fae6f7e5429e71d0474139c7c5f462fa222a25ef436e686429dd90f7eb8",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "sudo-ai/zero123plus-v1.2",
+      "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+      "path": "vision_encoder/model.safetensors",
+      "bytes": 1264217240,
+      "sha256": "ae616c24393dd1854372b0639e5541666f7521cbe219669255e865cb7f89466a",
+      "group": "zero123plus"
+    },
+    {
+      "repo": "facebook/dino-vitb16",
+      "revision": "f205d5d8e640a89a2b8ef0369670dfc37cc07fc2",
+      "path": "config.json",
+      "bytes": 454,
+      "sha256": "b87c0270b97db085fd82cf114a761fd0f62ae7914fbd407c752a2260646b689c",
+      "group": "dino"
+    },
+    {
+      "repo": "facebook/dino-vitb16",
+      "revision": "f205d5d8e640a89a2b8ef0369670dfc37cc07fc2",
+      "path": "preprocessor_config.json",
+      "bytes": 244,
+      "sha256": "44298553bf686c8c3d1b128f24fae01f76235f66bda5516f1c6c0c57bba1b47f",
+      "group": "dino"
+    },
+    {
+      "repo": "facebook/dino-vitb16",
+      "revision": "f205d5d8e640a89a2b8ef0369670dfc37cc07fc2",
+      "path": "pytorch_model.bin",
+      "bytes": 343268597,
+      "sha256": "a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e",
+      "group": "dino"
+    }
+  ],
+  "micromamba": {
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/micromamba-2.3.3-0.tar.bz2",
+    "bytes": 6515385,
+    "sha256": "e7274528ceb9c20d048a428d6c22d7e02e268f8ffb762c4c365422347c8b8ba2"
+  }
+}

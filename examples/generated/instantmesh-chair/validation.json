@@ -1,0 +1,56 @@
+{
+  "provenance": "User-supplied Kaggle output; Zero123++/InstantMesh execution reported by user",
+  "local_pretrained_inference": false,
+  "files_sha256": {
+    "model.glb": "4fa9f20b8f2cfe9b7148561ca4471532b256d953b1fbe25dd78d79b358e06028",
+    "model.obj": "e1e78331951b660a8c2706d1d4985e7700727565c73fb82b5150424ba500afe9",
+    "multiview.png": "e97ab6938e3c9f7fe94cdbce6d0cc5b3f9260871fef763fddbe191d4218887bb",
+    "sketch2shape-chair-final.zip": "2d57360d5f9758172c637a0f196e944adc9fafa9d44a42c98187fa8eb6b2149f"
+  },
+  "geometry_reports": {
+    "glb": {
+      "format": "glb",
+      "sha256": "4fa9f20b8f2cfe9b7148561ca4471532b256d953b1fbe25dd78d79b358e06028",
+      "bytes": 1117180,
+      "meshes": 1,
+      "vertices": 27904,
+      "faces": 55808,
+      "extents": [
+        1.7156142592430115,
+        1.7226576209068298,
+        1.975308358669281
+      ],
+      "spatial_rank": 3,
+      "watertight": true,
+      "material_count": 0,
+      "textured_meshes": 0,
+      "warnings": [
+        "Some meshes have no embedded image texture; colors/materials may still exist."
+      ]
+    },
+    "obj": {
+      "format": "obj",
+      "sha256": "e1e78331951b660a8c2706d1d4985e7700727565c73fb82b5150424ba500afe9",
+      "bytes": 2994051,
+      "meshes": 1,
+      "vertices": 27904,
+      "faces": 55808,
+      "extents": [
+        1.7156142600000002,
+        1.7226576200000001,
+        1.97530836
+      ],
+      "spatial_rank": 3,
+      "watertight": true,
+      "material_count": 0,
+      "textured_meshes": 0,
+      "warnings": [
+        "Some meshes have no embedded image texture; colors/materials may still exist."
+      ]
+    }
+  },
+  "display_up_axis": "-Z",
+  "display_transform_only": true,
+  "browser_evidence": "outputs/demo-verification/chair-integration.json",
+  "gpu_timings_and_peak_memory": "Not supplied in the three-file original archive; not inferred."
+}
